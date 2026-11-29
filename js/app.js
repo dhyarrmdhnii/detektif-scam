@@ -717,7 +717,7 @@
     // urutkan slot sesuai urutan ditemukan
     const order = [...got, ...B.urut.filter((b) => !got.includes(b))];
     const board = order.map((b, i) => { const on = got.includes(b); return `<div class="slot ${on ? 'on' : ''}" ${on && b === last ? '' : 'style="animation:none"'}><span class="pin">${on ? '!' : i + 1}</span>${on ? B.nama[b] : 'Belum ditemukan'}</div>`; }).join('');
-    const tapCls = (bid) => `tap ${got.includes(bid) ? 'found' : ''}`;
+    const tapCls = (bid) => `tap ${got.includes(bid) ? 'found' : (done ? '' : 'pulse')}`;
     const fb = last === 'aman' ? `<div class="fb green"><span class="ic">${ic(P.check, '#fff', 16, 2.6)}</span><div><b>Itu pesan Nara sendiri</b><p>Pesan itu aman. Cari bagian lain yang mencurigakan, ya.</p></div></div>`
       : last ? `<div class="fb red"><span class="ic">!</span><div><b>Bukti ditemukan: ${B.nama[last]}</b><p>${B.jelas[last]}</p></div></div>` : '';
     return `<main class="scr">${glow}${caseHdr(k)}${stepsBar(1)}
@@ -726,7 +726,7 @@
       <div class="board">${board}</div>
       <section class="chat" style="flex:none;min-height:0;margin-top:16px" aria-label="Chat yang diselidiki">
         <div class="chat-h">${contactAv(k)}<div class="who"><b>${k.kontak.nama}</b><button class="chip-tap ${tapCls('akun')}" data-act="tap:akun" aria-label="Periksa info akun: ${k.kontak.sub}">${ic(P.search, got.includes('akun') ? '#8E2F22' : '#85776C', 12, 2.4)}${k.kontak.sub}</button></div></div>
-        <div class="chat-b">${B.pesan.map((m) => `<button class="msg ${m.me ? 'me' : 'them'} ${tapCls(m.id)}" data-act="tap:${m.id}" style="animation:${got.length ? 'none' : 'tapHint 1.6s ease-in-out 3'}">${m.text}</button>`).join('')}
+        <div class="chat-b">${B.pesan.map((m) => `<button class="msg ${m.me ? 'me' : 'them'} ${tapCls(m.id)}" data-act="tap:${m.id}">${m.text}</button>`).join('')}
           <span class="legend"><i></i>bagian bergaris putus-putus bisa diketuk</span></div></section>
       <div aria-live="polite">${fb}</div>
       <div class="foot">${done ? btn('Semua bukti terkumpul, lanjut ke kuis', 'kuis') : `<button class="btn wait" disabled>Cari ${4 - got.length} bukti lagi</button>`}</div></main>`;
