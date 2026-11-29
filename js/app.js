@@ -371,7 +371,7 @@
     const st = stageOf(id), k = D.kasus[id - 1];
     if (st === 'selesai') return `<span class="chip ok">${ic(P.check, '#2F6B3E', 12, 2.6)}Selesai</span>`;
     if (st) return `<span class="chip now">Langkah ${stageNo[st]}/3</span>`;
-    return `<span class="chip wait">${ic(P.clock, '#6E4A2F', 12, 2.2)}${k.menit} menit</span>`;
+    return `<span class="chip wait">Belum dimulai</span>`;
   }
   function openCase(id) {
     const st = stageOf(id);
@@ -504,7 +504,7 @@
       ${last ? `<div class="pad" style="margin-top:18px;animation:rise .35s"><b style="font-size:15px">Cara pakai</b>
         ${D.caraPakai.map((t, i) => `<div style="display:flex;gap:12px;align-items:center;margin-top:10px"><span class="n" style="flex:none;width:26px;height:26px;border-radius:8px;background:#34261E;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">${i + 1}</span><span style="font-size:14px">${t}</span></div>`).join('')}
         <div class="card" style="margin-top:16px;padding:14px"><b style="font-size:13px">Tanda di beranda</b>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><span class="chip ok">${ic(P.check, '#2F6B3E', 12, 2.6)}Selesai</span><span class="chip now">Langkah 2/3</span><span class="chip wait">5 menit = siap dibuka</span><span class="chip lock">Terkunci</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><span class="chip ok">${ic(P.check, '#2F6B3E', 12, 2.6)}Selesai</span><span class="chip now">Langkah 2/3</span><span class="chip wait">Belum dimulai</span><span class="chip lock">Terkunci</span></div>
           <p class="small" style="margin:10px 0 0">Kasus #01–#04 boleh dibuka dengan urutan bebas.</p></div></div>` : ''}
       <div style="display:flex;justify-content:center;gap:6px;margin-top:18px">${D.intro.map((_, k) => `<button aria-label="Ke bagian ${k + 1}" data-act="dot:${k}" style="height:8px;border:0;padding:0;border-radius:4px;${k === local.i ? 'width:24px;background:#34261E' : 'width:8px;background:#DCCFC0'}"></button>`).join('')}</div>
       <div class="foot">${last ? btn(local.mode ? 'Selesai' : S.pre.skor !== null ? 'Ke beranda' : 'Mulai tes awal', 'done') : btn('Lanjut', 'next')}</div></main>`;
@@ -583,7 +583,7 @@
       D.kasus.forEach((k) => {
         const st = stageOf(k.id), isNow = !allCase && k.id === next, d = caseDone(k.id);
         const cls = isNow ? 'now' : '';
-        const meta = d ? `Kuis ${K(k.id).kuisBenar ?? 3}/3 benar` : st ? stageMeta(k.id) : 'Siap dibuka';
+        const meta = d ? `Kuis ${K(k.id).kuisBenar ?? 3}/3 benar` : st ? stageMeta(k.id) : `Sekitar ${k.menit} menit`;
         const cta = d ? 'Lihat lagi' : st ? 'Lanjutkan' : 'Mulai kasus';
         const prog = isNow && st ? `<span class="progress"><i style="width:${((stageNo[st] - 1) / 3) * 100 + 10}%"></i></span>` : '';
         html += node(d ? okDot : k.no.slice(1), d ? 'done' : isNow ? 'now' : 'wait', d, false,
@@ -705,8 +705,8 @@
       },
       step: (k) => {
         const id = 4; k = +k;
-        if (k === local.placed) { local.placed++; local.wrong = null; local.lastOk = k; K(id).placed = local.placed; save(); SFX.benar(); speak(`s28-langkah-${k + 1}`, D.kasus[3].langkah[k].why); }
-        else { local.wrong = k; K(id).salahUrut = (K(id).salahUrut || 0) + 1; save(); SFX.salah(); }
+        if (k === local.placed) { local.placed++; local.wrong = null; local.miss = 0; local.lastOk = k; K(id).placed = local.placed; save(); SFX.benar(); speak(`s28-langkah-${k + 1}`, D.kasus[3].langkah[k].why); }
+        else { local.wrong = k; local.miss = (local.miss || 0) + 1; K(id).salahUrut = (K(id).salahUrut || 0) + 1; save(); SFX.salah(); }
         redraw();
       },
       kuis: () => { const id = cur.args[0]; setStage(id, 'kuis'); go(`kuis/${id}/0`); }
@@ -726,16 +726,16 @@
       <div class="board">${board}</div>
       <section class="chat" style="flex:none;min-height:0;margin-top:16px" aria-label="Chat yang diselidiki">
         <div class="chat-h">${contactAv(k)}<div class="who"><b>${k.kontak.nama}</b><button class="chip-tap ${tapCls('akun')}" data-act="tap:akun" aria-label="Periksa info akun: ${k.kontak.sub}">${ic(P.search, got.includes('akun') ? '#8E2F22' : '#85776C', 12, 2.4)}${k.kontak.sub}</button></div></div>
-        <div class="chat-b">${B.pesan.map((m) => `<button class="msg ${m.me ? 'me' : 'them'} ${tapCls(m.id)}" data-act="tap:${m.id}" style="animation:none">${m.text}</button>`).join('')}
-          <span class="legend"><i></i>bisa diketuk</span></div></section>
+        <div class="chat-b">${B.pesan.map((m) => `<button class="msg ${m.me ? 'me' : 'them'} ${tapCls(m.id)}" data-act="tap:${m.id}" style="animation:${got.length ? 'none' : 'tapHint 1.6s ease-in-out 3'}">${m.text}</button>`).join('')}
+          <span class="legend"><i></i>bagian bergaris putus-putus bisa diketuk</span></div></section>
       <div aria-live="polite">${fb}</div>
       <div class="foot">${done ? btn('Semua bukti terkumpul, lanjut ke kuis', 'kuis') : `<button class="btn wait" disabled>Cari ${4 - got.length} bukti lagi</button>`}</div></main>`;
   }
   function latihanUrut() {
     const k = D.kasus[3], placed = local.placed, done = placed >= 5, wrong = local.wrong;
     const slots = k.langkah.map((s, i) => { const on = i < placed; return `<div class="stepslot ${on ? 'on' : ''}" ${on && i === placed - 1 ? '' : 'style="animation:none"'}><span class="pin">${i + 1}</span>${on ? s.t : 'Langkah ' + (i + 1)}</div>`; }).join('');
-    const pool = k.acak.filter((i) => i >= placed).map((i) => `<button class="pick ${wrong === i ? 'bad' : ''}" data-act="step:${i}">${k.langkah[i].t}${ic('M12 5v14M5 12h14', '#A9784A', 18, 2)}</button>`).join('');
-    const fb = wrong !== null ? `<div class="fb red"><div><b>Belum tepat, langkah itu nanti dulu</b><p>Pikirkan: apa yang paling mendesak supaya kerugian tidak bertambah?</p></div></div>`
+    const pool = k.acak.filter((i) => i >= placed).map((i) => `<button class="pick ${wrong === i ? 'bad' : ''} ${(local.miss || 0) >= 2 && i === placed ? 'hint' : ''}" data-act="step:${i}">${k.langkah[i].t}${ic('M12 5v14M5 12h14', '#A9784A', 18, 2)}</button>`).join('');
+    const fb = wrong !== null ? `<div class="fb red"><div><b>Belum tepat, langkah itu nanti dulu</b><p>Pikirkan: apa yang paling mendesak supaya kerugian tidak bertambah?${(local.miss || 0) >= 2 ? ' Petunjuk: langkah yang tepat sudah ditandai hijau.' : ''}</p></div></div>`
       : placed > 0 ? `<div class="fb green"><div><b>Tepat! Langkah ${placed}</b><p>${k.langkah[placed - 1].why}</p></div></div>` : '';
     return `<main class="scr">${glow}${caseHdr(k)}${stepsBar(1)}
       <div class="misi"><span class="av">${A.ditoFace}</span><div class="box"><span class="mono" style="font-size:10px">MISI KAMU</span><p><b>Bantu Nara!</b> Ketuk langkah di bawah <b>sesuai urutan</b> yang paling tepat, mulai dari yang harus dilakukan pertama.</p></div></div>
@@ -868,7 +868,7 @@
     view: () => {
       const T = [['semua', 'Semua'], ['main', 'Cara main'], ['latihan', 'Latihan'], ['kuis', 'Kuis & nilai'], ['lain', 'Lainnya']];
       const list = D.faq.map((f, i) => ({ ...f, i })).filter((f) => local.topic === 'semua' || f.t === local.topic);
-      const legend = `<div style="display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-top:12px">${[[`<span class="chip ok">Selesai</span>`, 'sudah tuntas, bisa dibuka lagi'], ['<span class="chip now">Langkah 2/3</span>', 'sedang kamu kerjakan'], ['<span class="chip wait">5 menit</span>', 'siap dibuka kapan saja'], ['<span class="chip lock">Terkunci</span>', 'terbuka setelah syaratnya selesai']].map(([c, t]) => `${c}<span style="font-size:12.5px;color:#6B5D52">${t}</span>`).join('')}</div>`;
+      const legend = `<div style="display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-top:12px">${[[`<span class="chip ok">Selesai</span>`, 'sudah tuntas, bisa dibuka lagi'], ['<span class="chip now">Langkah 2/3</span>', 'sedang kamu kerjakan'], ['<span class="chip wait">Belum dimulai</span>', 'belum dikerjakan, bisa dibuka kapan saja'], ['<span class="chip lock">Terkunci</span>', 'terbuka setelah syaratnya selesai']].map(([c, t]) => `${c}<span style="font-size:12.5px;color:#6B5D52">${t}</span>`).join('')}</div>`;
       return `<main class="scr">${glow}
       ${hdr(ibtn('back', P.back, 'Kembali'), '<div class="center">Panduan</div>', soundBtn())}
       <div class="pad" style="margin-top:16px;display:flex;gap:14px"><span class="av light" style="width:64px;height:64px;border-radius:32px">${A.ditoFace}</span><div><h2 style="font-size:22px">Ada yang bikin bingung?</h2><p class="lead" style="font-size:13.5px;margin-top:4px">Ketuk pertanyaannya, jawabannya muncul di bawah.</p></div></div>
