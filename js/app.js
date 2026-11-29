@@ -900,8 +900,9 @@
         <b style="font-size:15px;display:block;margin-top:18px">Aset & lisensi</b>
         <div class="kv" style="border:0;flex-direction:column;gap:2px"><b style="text-align:left">Font Plus Jakarta Sans & Special Elite</b><span>Google Fonts, SIL Open Font License</span></div>
         <div class="kv" style="flex-direction:column;gap:2px"><b style="text-align:left">Ilustrasi karakter Dito & Nara</b><span>Dibuat sendiri oleh kelompok</span></div>
-        <div class="kv" style="flex-direction:column;gap:2px"><b style="text-align:left">Efek suara</b><span>${esc(I.efekSuara)}</span></div></div>
-      <div style="margin:16px 20px 0;padding:14px;border-radius:14px;border:1px dashed #DCCFC0;font-size:12px;line-height:1.5;color:#6B5D52">Sebagian teks, desain, dan kode dibantu AI (Claude). Detail penggunaan AI tercantum di laporan, Lampiran F.</div>
+        <div class="kv" style="flex-direction:column;gap:2px"><b style="text-align:left">Efek suara</b><span>${esc(I.efekSuara)}</span></div>
+        <div class="kv" style="flex-direction:column;gap:2px"><b style="text-align:left">Suara narasi & tokoh</b><span>Dibuat dengan ElevenLabs (elevenlabs.io), suara buatan AI</span></div></div>
+      <div style="margin:16px 20px 0;padding:14px;border-radius:14px;border:1px dashed #DCCFC0;font-size:12px;line-height:1.5;color:#6B5D52">Sebagian teks, desain, dan kode dibantu AI (Claude), dan suara tokoh dibuat dengan AI (ElevenLabs). Detail penggunaan AI tercantum di laporan, Lampiran F.</div>
       <div style="height:24px"></div></main>`; }
   };
 

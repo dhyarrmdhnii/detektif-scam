@@ -11,9 +11,9 @@ window.DS = {
     dosen: 'Mukhlis Febriady, S.SI., M.Kom.',
     kontak: '',            // isi email/kontak kelompok, mis. 'kelompok5@email.com'
     formSurvei: '',        // isi tautan Google Form kuesioner
-    endpointData: 'https://script.google.com/macros/s/AKfycbwMGzMriYyuz844BIx7OXkDJdDkVhZS3JV04KRD8EdAdPss2ebi4QgU_OsbLIXiX6CHCQ/exec',      // tempel URL Web App Google Apps Script (lihat apps-script/Code.gs)
+    endpointData: '',      // tempel URL Web App Google Apps Script (lihat apps-script/Code.gs)
     linkApp: 'https://dhyarrmdhnii.github.io/detektif-scam/',   // ganti dengan alamat GitHub Pages setelah dipublikasikan
-    efekSuara: 'Notifikasi chat, benar, salah, dan dering telepon: [isi sumber & lisensi]'
+    efekSuara: 'Notifikasi chat, benar, salah, dan dering telepon: Pixabay (pixabay.com), Pixabay Content License'
   },
 
   /* Panduan awal (S03) */
