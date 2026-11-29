@@ -26,7 +26,8 @@ a{color:inherit;text-decoration:none}
 @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
 @keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @keyframes tapHint{0%,100%{box-shadow:0 0 0 0 rgba(200,137,77,0)}50%{box-shadow:0 0 0 6px rgba(200,137,77,.45)}}
-.pick.hint{border:2px solid #3F7D4E;background:#EEF6EF}
+.pick.hint{border:2px solid #3F7D4E!important;background:#EEF6EF;animation:hintGreen 1.4s ease-in-out infinite}
+@keyframes hintGreen{0%,100%{box-shadow:0 0 0 0 rgba(63,125,78,0)}50%{box-shadow:0 0 0 6px rgba(63,125,78,.35)}}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
 @keyframes stamp{0%{opacity:0;transform:scale(1.8) rotate(-14deg)}70%{opacity:1;transform:scale(.94) rotate(-8deg)}100%{transform:scale(1) rotate(-8deg)}}
 @keyframes spin{from{opacity:0;transform:rotate(-200deg) scale(.4)}to{opacity:1;transform:none}}
@@ -132,12 +133,14 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.32;margin:
 .slot.on{background:var(--redbg);border:1px solid var(--redln);color:var(--red2);animation:fly .45s ease-out}
 .pin{flex:none;width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--cream2);color:#A89A8F}
 .slot.on .pin{background:var(--red);color:#fff}
-.tap{border:1px dashed var(--dash)!important;cursor:pointer}
+.tap{border:2px dashed var(--dash)!important;cursor:pointer}
+.tap.pulse{animation:tapHint 1.8s ease-in-out infinite}
+.tap.found{animation:none}
 .tap.found{border:2px solid var(--red)!important;background:var(--redbg)!important;color:var(--ink)!important}
 .tap.safe{animation:shake .35s}
 .chip-tap{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;font-size:11.5px;font-weight:600;color:var(--muted);background:#fff}
 .legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted2);margin-top:4px}
-.legend i{width:18px;height:12px;border-radius:4px;border:1px dashed var(--label)}
+.legend i{width:18px;height:12px;border-radius:4px;border:2px dashed var(--label)}
 .fb{margin:14px 20px 0;padding:12px 14px;border-radius:18px;display:flex;gap:12px;align-items:flex-start;animation:rise .3s ease-out}
 .fb.red{background:var(--redbg)} .fb.green{background:var(--greenbg)}
 .fb b{font-size:13.5px;font-weight:800;display:block}
