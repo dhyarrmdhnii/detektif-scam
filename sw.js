@@ -1,5 +1,5 @@
 /* Mode offline. Naikkan VERSI setiap kali isi aplikasi diubah. */
-const VERSI = 'detektif-scam-v2.6';
+const VERSI = 'detektif-scam-v2.7';
 const FILE = ['./', 'index.html', 'css/style.css', 'js/art.js', 'js/data.js', 'js/app.js', 'assets/ikon.svg', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSI).then((c) => c.addAll(FILE))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== VERSI).map((x) => caches.delete(x))))); self.clients.claim(); });
