@@ -12,7 +12,7 @@ window.DS = {
     kontak: '',            // isi email/kontak kelompok, mis. 'kelompok5@email.com'
     formSurvei: '',        // isi tautan Google Form kuesioner
     endpointData: 'https://script.google.com/macros/s/AKfycbwMGzMriYyuz844BIx7OXkDJdDkVhZS3JV04KRD8EdAdPss2ebi4QgU_OsbLIXiX6CHCQ/exec',      // tempel URL Web App Google Apps Script (lihat apps-script/Code.gs)
-    linkApp: 'https://claude.ai/artifact/Ri39PtSqdK6szw2vrcvCeH',   // ganti dengan alamat GitHub Pages setelah dipublikasikan
+    linkApp: 'https://dhyarrmdhnii.github.io/detektif-scam/',   // ganti dengan alamat GitHub Pages setelah dipublikasikan
     efekSuara: 'Notifikasi chat, benar, salah, dan dering telepon: [isi sumber & lisensi]'
   },
 
